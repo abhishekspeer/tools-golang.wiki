@@ -15,7 +15,7 @@ Finally, these libraries are utilised to add RDF support:
 
 After finalising the libraries, I went through the [documentation](https://godoc.org/github.com/presbrey/goraptor) of goraptor in more detail to figure out how to implement the parser libraries. I also referred to (previous version)[https://github.com/spdx/ATTIC-tools-go] of tools, based on previous versions of specification to get an understanding on how RDF support should be added to the tools. 
 
-As guided by the mentors, I worked on and implemented everything in a separate repository [undersanding-goraptor](https://github.com/abhishekspeer/understanding-goraptor) throughout the project period and made pull requests to https://github.com/spdx/tools-golang as I implemented different features. Please find the list of all the [commits](https://github.com/abhishekspeer/understanding-goraptor/commits/WIP) I made to this repository and the list of pull requests made in tools-golang by me during Google Summer of Code 2019 below:
+As guided by the mentors, I worked on and implemented everything in a separate repository [undersanding-goraptor](https://github.com/abhishekspeer/understanding-goraptor) throughout the project period and made pull requests to https://github.com/spdx/tools-golang as I implemented different features. Please find the list of all the [commits]( https://github.com/abhishekspeer/understanding-goraptor/commits/master?author=abhishekspeer .) I made to this repository and the list of pull requests made in tools-golang by me during Google Summer of Code 2019 below:
 
 * https://github.com/spdx/tools-golang/pull/13
 
@@ -33,12 +33,12 @@ As guided by the mentors, I worked on and implemented everything in a separate r
 
 ![Project Working](https://user-images.githubusercontent.com/33948877/63403134-9ffee300-c3fb-11e9-97bc-83ab3e044ec7.png)
 
-## 1. RDF Loader: Parsing RDF Documents: 
+## 1. RDF Loader: Parsing RDF Documents
 _Reading and Parsing data from RDF document_
 
 Added the package `rdfloader` which takes takes in an RDF document input and parses the document. This is achieved by using goraptor library which returns `goraptor.Statement` consisting of `subject, predicate and object` (_collectively known as triples_) for each statement parsed. These triples are then processed further and meaningful information is extracted from the statements before storing it to intermediate data structures defined to store the information. 
 
-## 2. Processing Data Structures: 
+## 2. Processing Data Structures
 _Passing the parsed data from intermediate to current data structures._
 
 RDF loader on parsing the data from the RDF document uses an intermediate data structure to store all the information parsed from the RDF document. To address the need of allowing the users to be able to use the tools with more flexibility, separate scripts are also included to convert the data from intermediate to standard data structures and vice versa. This is done to make sure that users are able to use the loader and writer separately as well. 
@@ -46,8 +46,12 @@ RDF loader on parsing the data from the RDF document uses an intermediate data s
 Currently, due to the limited functionality in the current version of tools, it is not possible to store some information conveyed into the standard data structures. So, Defining an intermediate data structure to store the information seemed to be a better option as it made it easier to store in and access the information from the structure. Also, it will be easier to transfer the information from intermediate and standard data structures in future. 
 
 
-## 3. RDF Saver: Writing RDF documents:
+## 3. RDF Saver: Writing RDF documents
 _Saving data into RDF document_
 
 Added the package `rdfsaver` which takes in the data as an input, either parsed from the loader or coming from other tools, and writes an RDF document. `goraptor.Serializer` and `goraptor.Namespace` methods from the goraptor library are utilised to implement the RDF saver. As the standard data structures are defined in a way that it is not possible to store all the information communicated via the RDF document, the actual resultant document output might differ from the RDF document parsed. This can be improved in the future by allowing the standard data structures to receive and store more information from the intermediate data structure. 
 
+## 4. Using the Tools
+Added Examples to test out RDF loader and saver separately. Please find below the examples for how to use these packages:  
+* [rdfloader](https://github.com/spdx/tools-golang/tree/master/examples/7-load-Rdf)
+* [rdfsaver](https://github.com/spdx/tools-golang/tree/master/examples/8-load-save-Rdf)
